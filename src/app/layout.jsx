@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Insights } from "./insights";
 
 export const metadata = {
   title: "La Silla — el ranking presidencial que se compra",
@@ -10,7 +11,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="es" style={{ colorScheme: "light" }}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Insights />
+      </body>
     </html>
   );
 }

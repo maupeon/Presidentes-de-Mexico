@@ -19,7 +19,9 @@ Sin `STRIPE_SECRET_KEY`, la aplicación entra automáticamente en modo demo: car
 3. Define `NEXT_PUBLIC_SITE_URL` con la URL pública al desplegar.
 4. Reinicia el servidor.
 
-Checkout se crea exclusivamente desde `/api/create-checkout-session`; la clave nunca llega al navegador. `/api/leaderboard` busca PaymentIntents con `status=succeeded` y la metadata privada de esta app, y suma las contribuciones por presidente. Si Stripe Search no está disponible en la cuenta, usa sesiones completadas y pagadas como respaldo. En producción, configura las mismas variables en el proveedor de hosting y cambia a una clave live sólo después de probar el flujo completo.
+Checkout se crea exclusivamente desde `/api/create-checkout-session`; la clave nunca llega al navegador. Al pagar, Stripe redirige a `/gracias` con el identificador de Checkout. `/api/checkout-session` verifica esa sesión directamente y personaliza la confirmación. `/api/leaderboard` usa la lista de sesiones completadas y pagadas —no Stripe Search— para que una aportación recién hecha aparezca sin esperar a la propagación del índice de búsqueda. La página abierta también actualiza el tablero al recuperar el foco y cada 15 segundos.
+
+En producción, configura las mismas variables en Vercel y cambia a una clave live sólo después de probar el flujo completo.
 
 ## Comandos
 

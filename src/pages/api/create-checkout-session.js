@@ -33,7 +33,7 @@ export default async function handler(req, res) {
   params.set("mode", "payment");
   params.set("locale", "es");
   params.set("submit_type", "donate");
-  params.set("success_url", `${origin}/?pago=exito&session_id={CHECKOUT_SESSION_ID}`);
+  params.set("success_url", `${origin}/gracias?session_id={CHECKOUT_SESSION_ID}`);
   params.set("cancel_url", `${origin}/?pago=cancelado`);
   params.set("line_items[0][price_data][currency]", "mxn");
   params.set("line_items[0][price_data][unit_amount]", String(amount * 100));

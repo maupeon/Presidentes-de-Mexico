@@ -76,6 +76,10 @@ export default function Home() {
 
   useEffect(() => {
     loadRanking();
+    const refreshRanking = () => loadRanking();
+    const refreshTimer = window.setInterval(refreshRanking, 15000);
+    window.addEventListener("focus", refreshRanking);
+
     const params = new URLSearchParams(window.location.search);
     if (params.get("pago") === "exito") {
       setNotice({
@@ -87,6 +91,11 @@ export default function Home() {
       setNotice({ kind: "neutral", text: "No se hizo ningún cargo. La silla sigue disponible." });
       window.history.replaceState({}, "", window.location.pathname);
     }
+
+    return () => {
+      window.clearInterval(refreshTimer);
+      window.removeEventListener("focus", refreshRanking);
+    };
   }, []);
 
   const selected = useMemo(
